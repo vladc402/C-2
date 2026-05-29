@@ -146,7 +146,7 @@ void task5_check_order() {
 void ptr_avg_even_odd() {
     int size;
     std::cout << "Number of integers: ";
-    std::cin >> size;
+std::cin >> size;
     
     int* arr = new int[size];
     std::cout << "Enter " << size << " integers: ";
@@ -254,3 +254,18 @@ int main() {
         std::cin >> choice;
         
         switch(choice) {
+            case 1: task1_random_array(); break;
+            case 2: task2_polygon(); break;
+            case 3: task3_search_replace(); break;
+            case 4: task4_sine_table(); break;
+            case 5: task5_check_order(); break;
+            case 6: ptr_avg_even_odd(); break;
+            case 7: ptr_longest_shortest(); break;
+            case 8: ptr_reverse_sum(); break;
+            case 0: std::cout << "Goodbye!" << std::endl; break;
+            default: std::cout << "Invalid choice. Try again." << std::endl;
+        }
+    } while (choice != 0);
+    
+    return 0;
+}
