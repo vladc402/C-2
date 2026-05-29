@@ -1,0 +1,111 @@
+#include <iostream>
+#include <string>
+
+// Функция 1: среднее парных и непарных (итерация через указатели)
+void avgEvenOdd(int* arr, int size) {
+    int sumEven = 0, sumOdd = 0;
+    int countEven = 0, countOdd = 0;
+    
+    for (int* ptr = arr; ptr < arr + size; ptr++) {
+        if (*ptr % 2 == 0) {
+            sumEven += *ptr;
+            countEven++;
+        } else {
+            sumOdd += *ptr;
+            countOdd++;
+        }
+    }
+    
+    if (countEven > 0)
+        std::cout << "Average of even numbers: " << (double)sumEven / countEven << std::endl;
+    else
+        std::cout << "No even numbers" << std::endl;
+    
+    if (countOdd > 0)
+        std::cout << "Average of odd numbers: " << (double)sumOdd / countOdd << std::endl;
+    else
+        std::cout << "No odd numbers" << std::endl;
+}
+
+// Функция 2: самый длинный и короткий строки (итерация через указатели)
+void findLongestShortest(std::string* arr, int size) {
+    std::string* longest = arr;
+    std::string* shortest = arr;
+    
+    for (std::string* ptr = arr; ptr < arr + size; ptr++) {
+        if (ptr->length() > longest->length())
+            longest = ptr;
+        if (ptr->length() < shortest->length())
+            shortest = ptr;
+    }
+    
+    std::cout << "Longest string: \"" << *longest << "\" (length: " << longest->length() << ")" << std::endl;
+    std::cout << "Shortest string: \"" << *shortest << "\" (length: " << shortest->length() << ")" << std::endl;
+}
+
+// Функция 3: сумма элементов в обратном порядке (итерация через указатели с конца)
+void reverseSum(float* arr, int size) {
+    float sum = 0;
+    
+    for (float* ptr = arr + size - 1; ptr >= arr; ptr--) {
+        sum += *ptr;
+    }
+    
+    std::cout << "Sum of elements (iterated backward): " << sum << std::endl;
+}
+
+// Главная функция
+int main() {
+    // Демонстрация первой функции (массив целых чисел)
+    std::cout << "=== Task 1: Integer array ===" << std::endl;
+    int intSize;
+    std::cout << "Enter number of integers: ";
+    std::cin >> intSize;
+    
+    int* intArray = new int[intSize];
+    std::cout << "Enter " << intSize << " integers: ";
+    for (int i = 0; i < intSize; i++) {
+        std::cin >> intArray[i];
+    }
+    
+    avgEvenOdd(intArray, intSize);
+    delete[] intArray;
+    
+    std::cout << std::endl;
+    
+    // Демонстрация второй функции (массив строк)
+    std::cout << "=== Task 2: String array ===" << std::endl;
+    int strSize;
+    std::cout << "Enter number of strings: ";
+    std::cin >> strSize;
+    std::cin.ignore(); // очищаем буфер после cin
+    
+    std::string* strArray = new std::string[strSize];
+    std::cout << "Enter " << strSize << " strings:" << std::endl;
+    for (int i = 0; i < strSize; i++) {
+        std::cout << i + 1 << ": ";
+        std::getline(std::cin, strArray[i]);
+    }
+    
+    findLongestShortest(strArray, strSize);
+    delete[] strArray;
+    
+    std::cout << std::endl;
+    
+    // Демонстрация третьей функции (массив дробных чисел)
+    std::cout << "=== Task 3: Float array (backward iteration) ===" << std::endl;
+    int floatSize;
+    std::cout << "Enter number of floats: ";
+    std::cin >> floatSize;
+    
+    float* floatArray = new float[floatSize];
+    std::cout << "Enter " << floatSize << " floats: ";
+    for (int i = 0; i < floatSize; i++) {
+        std::cin >> floatArray[i];
+    }
+    
+    reverseSum(floatArray, floatSize);
+    delete[] floatArray;
+    
+    return 0;
+}
